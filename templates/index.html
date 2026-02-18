@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RF Signal Modulation Classifier</title>
+<style>
+/* Reset & Global */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #e0e7ff, #f0f4f8);
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+/* Navbar */
+.navbar {
+    background: #1e40af;
+    padding: 20px 80px;
+    color: white;
+    font-size: 20px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Hero Section */
+.hero {
+    padding: 100px 10%;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #1e3a8a;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #475569;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Upload Section */
+.upload-section {
+    padding: 60px 10%;
+    display: flex;
+    justify-content: center;
+}
+
+.upload-card {
+    background: white;
+    padding: 40px 50px 50px 50px;
+    width: 600px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.upload-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 70px rgba(0,0,0,0.15);
+}
+
+/* Heading inside card */
+.upload-card h2 {
+    margin-bottom: 20px;
+    font-weight: 700;
+    font-size: 28px;
+    color: #1e3a8a;
+}
+
+/* File Input - Drag & Drop */
+.upload-box {
+    border: 2px dashed #3b82f6;
+    padding: 50px;
+    min-height: 180px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: #1e293b;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    position: relative;
+}
+
+.upload-box:hover,
+.upload-box:focus-within {
+    border-color: #1e40af;
+    background: #e0f2fe;
+    outline: none;
+}
+
+.upload-box input[type="file"] {
+    display: none;
+}
+
+/* Button */
+button {
+    background: #1e40af;
+    color: white;
+    border: none;
+    padding: 15px;
+    width: 100%;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+}
+
+/* Prediction Result */
+.result {
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: 15px;
+    background: #e0f2fe;
+    border-left: 6px solid #1e40af;
+    text-align: left;
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+.prediction {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #1e3a8a;
+}
+
+.confidence {
+    font-size: 16px;
+    color: #1e293b;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 30px;
+    font-size: 14px;
+    color: #64748b;
+    background: #f1f5f9;
+    margin-top: 50px;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(-10px);}
+  100% { opacity: 1; transform: translateY(0);}
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+    .upload-card {
+        width: 90%;
+        padding: 20px;
+    }
+    .hero h1 {
+        font-size: 36px;
+    }
+    .hero p {
+        font-size: 16px;
+    }
+    .upload-box {
+        padding: 40px;
+        font-size: 16px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="navbar">
+    RF Signal Modulation Classifier
+</div>
+
+<section class="hero">
+    <h1>AI-Powered RF Signal Classification</h1>
+    <p>
+        Upload raw I/Q samples and let our deep learning model identify the modulation scheme. 
+        Analyze radio frequency signals accurately and efficiently.
+    </p>
+</section>
+
+<section class="upload-section">
+    <div class="upload-card">
+        <h2>Upload Signal Sample</h2>
+
+        <form action="/predict" method="post" enctype="multipart/form-data">
+            <label class="upload-box" for="fileInput">
+                <input type="file" name="file" id="fileInput" required>
+                <span>Drag & Drop or Click to Upload</span>
+            </label>
+            <button type="submit">Analyze Signal</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            <div class="prediction">
+                Predicted Modulation: {{ prediction }}
+            </div>
+            <div class="confidence">
+                Confidence Score: {{ confidence }}%
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<div class="footer">
+    Deep Learning Based RF Signal Analysis System &copy; 2026
+</div>
+
+</body>
+</html>
